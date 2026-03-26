@@ -1,0 +1,12 @@
+{% extends 'ink/base.html' %}
+
+{% block content %}
+<section class="form-page">
+  <h2>Delete Writing</h2>
+  <p>Are you sure you want to delete "{{ object.title }}"?</p>
+  <form method="post">{% csrf_token %}
+    <button type="submit" class="button danger">Yes, delete</button>
+    <a class="button" href="{% url 'ink:post_detail' object.pk %}">Cancel</a>
+  </form>
+</section>
+{% endblock %}

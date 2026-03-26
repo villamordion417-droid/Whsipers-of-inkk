@@ -1,0 +1,31 @@
+{% extends 'ink/base.html' %}
+
+{% block content %}
+<section class="page-heading">
+  <h2>All Writings</h2>
+  <p>Chronological collection of shared reflections and stories.</p>
+</section>
+
+{% if posts %}
+  {% for post in posts %}
+    <article class="post-item">
+      <h3><a href="{% url 'ink:post_detail' post.pk %}">{{ post.title }}</a></h3>
+      <small>{{ post.category|title }} • {{ post.created_at|date:'M d, Y' }} • {{ post.author.username }}</small>
+      <div class="post-body">{{ post.content|linebreaksbr }}</div>
+      {% if user == post.author %}
+        <div class="post-actions">
+          <a href="{% url 'ink:post_edit' post.pk %}">Edit</a> ·
+          <a href="{% url 'ink:post_delete' post.pk %}">Delete</a>
+        </div>
+      {% endif %}
+    </article>
+  {% endfor %}
+  <div class="pagination">
+    {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">← Previous</a>{% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Next →</a>{% endif %}
+  </div>
+{% else %}
+  <p>No published writings yet.</p>
+{% endif %}
+{% endblock %}

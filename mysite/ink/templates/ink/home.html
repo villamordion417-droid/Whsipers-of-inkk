@@ -1,0 +1,26 @@
+{% extends 'ink/base.html' %}
+
+{% block content %}
+<section class="intro">
+  <h2>Welcome to Whispers of Ink</h2>
+  <p>A peaceful place to share poems, stories, essays, and reflections.</p>
+</section>
+
+<section class="featured">
+  <h3>Recent Writings</h3>
+  {% if posts %}
+    <div class="card-grid">
+      {% for post in posts %}
+        <article class="card">
+          <h4><a href="{% url 'ink:post_detail' post.pk %}">{{ post.title }}</a></h4>
+          <small>{{ post.category|title }} • {{ post.created_at|date:'M d, Y' }} • by {{ post.author.username }}</small>
+          <p>{{ post.content|truncatechars:150 }}</p>
+        </article>
+      {% endfor %}
+    </div>
+    <p><a class="button" href="{% url 'ink:post_list' %}">See all writings</a></p>
+  {% else %}
+    <p>No writings yet. Be the first to <a href="{% url 'ink:post_create' %}">share your work</a>.</p>
+  {% endif %}
+</section>
+{% endblock %}

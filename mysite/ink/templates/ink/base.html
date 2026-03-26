@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whispers of Ink</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="/static/ink/css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-wrap">
+      <h1><a href="{% url 'ink:home' %}">Whispers of Ink</a></h1>
+      <nav>
+        <a href="{% url 'ink:home' %}">Home</a>
+        <a href="{% url 'ink:post_list' %}">Writings</a>
+        <a href="{% url 'ink:about' %}">About</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'ink:post_create' %}">Create</a>
+          <a href="{% url 'ink:logout' %}">Logout</a>
+        {% else %}
+          <a href="{% url 'ink:login' %}">Login</a>
+          <a href="{% url 'ink:register' %}">Sign Up</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-wrap">
+    {% if messages %}
+      <div class="messages">
+        {% for message in messages %}
+          <div class="message {{ message.tags }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-wrap">
+      <p>© {{ now|date:'Y' }} Whispers of Ink. A calm writing space for gentle voices.</p>
+    </div>
+  </footer>
+</body>
+</html>
